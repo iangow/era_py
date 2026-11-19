@@ -7,7 +7,7 @@
   },
   "documentation": {
     "title": "Dates for Apple Events",
-    "description": "A data set containing the dates of Apple media events since 2005.",
+    "description": "A data set containing the dates of Apple media events from January 2005 through September 2026. Wikipedia event headings are supplemented by documented historical entries and date corrections checked against Apple announcements. WWDC dates cover the full conference.",
     "source": "https://en.wikipedia.org/wiki/List_of_Apple_Inc._media_events",
     "documentation_url": "https://iangow.github.io/farr/reference/apple_events.html",
     "columns": {
@@ -15,5 +15,9 @@
       "event_date": "First date of event",
       "end_event_date": "Last date of event"
     }
+  },
+  "farr_source": {
+    "file": "apple_events.RData",
+    "md5": "89a1d0bf4bf777ae00383f6a4af6abe4"
   }
 }
