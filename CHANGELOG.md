@@ -4,6 +4,12 @@ Release notes cover version 0.0.32 onward. Dates are the dates of publication on
 [PyPI](https://pypi.org/project/era-py/#history). For earlier changes, see the
 [commit history](https://github.com/iangow/era_py/commits/main/).
 
+## Version 0.0.36 (2026-11-19)
+
+- Synchronized `apple_events` with `farr`. The dataset contains 76 Apple
+  media events from January 2005 through September 2026, with the original
+  date columns and updated source metadata.
+
 ## Version 0.0.35 (2026-10-15)
 
 ### Data and metadata
