@@ -196,9 +196,9 @@ def get_event_dates(
 
 
 def _gross_return(column):
-    # Protect aggregate inputs from LN(0), even if SQL evaluates them before CASE.
-    compound = (1 + column).nullif(0).log().sum().exp()
-    # MIN below -1 bypasses the zero branch and retains the logarithm domain error.
+    # Keep nonpositive factors out of LOG even if aggregates run before CASE.
+    safe_gross = (column < -1).ifelse(ibis.null("float64"), (1 + column).nullif(0))
+    compound = safe_gross.log().sum().exp()
     return (column.count() == 0).ifelse(
         ibis.null("float64"), (column.min() == -1).ifelse(0.0, compound)
     )
@@ -281,9 +281,24 @@ def get_event_rets(
             ret_raw=_gross_return(_.ret) - 1,
             ret_mkt=_gross_return(_.ret) - _gross_return(_.vwretd),
             ret_sz=_gross_return(_.ret) - _gross_return(_.decret),
+            _invalid_return=(
+                (_.ret.min() < -1) | (_.vwretd.min() < -1) | (_.decret.min() < -1)
+            ),
         )
         .rename({f"{c}{suffix}": c for c in ["ret_raw", "ret_mkt", "ret_sz"]})
         .execute()
     )
 
+    # Validate on the joined event windows, not on the full input tables.
+    if event_rets.pop("_invalid_return").any():
+        message = "Return below -100% would require a logarithm of a negative number"
+        if conn.name == "duckdb":
+            from duckdb import OutOfRangeException
+
+            raise OutOfRangeException(message)
+        if isinstance(conn, ibis.backends.postgres.Backend):
+            from psycopg.errors import InvalidArgumentForLogarithm
+
+            raise InvalidArgumentForLogarithm(message)
+        raise ValueError(message)
     return event_rets

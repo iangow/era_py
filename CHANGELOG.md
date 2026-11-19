@@ -4,6 +4,12 @@ Release notes cover version 0.0.32 onward. Dates are the dates of publication on
 [PyPI](https://pypi.org/project/era-py/#history). For earlier changes, see the
 [commit history](https://github.com/iangow/era_py/commits/main/).
 
+## Version 0.0.37 (2026-11-19)
+
+- Explicitly reject stock, market, and size returns below −100% in the Ibis
+  event-return helper, including on DuckDB 2.0. Exactly −100% and missing returns
+  are treated as before. Only observations within event windows are validated.
+
 ## Version 0.0.36 (2026-11-19)
 
 - Synchronized `apple_events` with `farr`. The dataset contains 76 Apple

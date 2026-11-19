@@ -89,6 +89,25 @@ def test_event_returns_reject_below_minus_one(event_returns, field, returns):
         event_returns(**{field: returns})
 
 
+@pytest.mark.parametrize("field", ["stock", "market", "size"])
+def test_event_returns_ignore_below_minus_one_outside_window(event_returns, field):
+    data = pd.DataFrame({
+        "permno": [10001],
+        "event_date": [dt.date(2020, 1, 2)],
+        "end_event_date": [dt.date(2020, 1, 2)],
+    })
+    inputs = {"stock": [0.1, 0.2], "market": [0.03, 0.04], "size": [0.02, 0.01]}
+    inputs[field][1] = -1.1
+    actual = event_returns(event_data=data, **inputs)
+
+    assert len(actual) == 1
+    assert "_invalid_return" not in actual.columns
+    np.testing.assert_allclose(
+        actual[["ret_raw", "ret_mkt", "ret_sz"]].iloc[0].to_numpy(),
+        [0.1, 0.07, 0.08], rtol=1e-12, atol=1e-12,
+    )
+
+
 def test_event_returns_all_missing_stock_remains_empty(event_returns):
     assert event_returns(stock=[None, None]).empty
 
