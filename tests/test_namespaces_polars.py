@@ -47,6 +47,37 @@ def test_ntile_requires_positive_bucket_count():
         pl.col("x").era.ntile(0)
 
 
+def test_winsorize_linear_within_groups():
+    df = pl.DataFrame(
+        {
+            "group": ["a"] * 4 + ["b"] * 4 + ["c"],
+            "x": [1.0, 2.0, 3.0, 4.0, 10.0, 20.0, 30.0, 40.0, None],
+        }
+    )
+
+    result = df.lazy().with_columns(
+        pl.col("x").era.winsorize(0.25, quantile_method="linear").over("group")
+    ).collect()
+
+    assert result["x"].to_list() == [1.75, 2.0, 3.0, 3.25, 17.5, 20.0, 30.0, 32.5, None]
+
+
+def test_truncate_linear_with_one_sided_tail():
+    df = pl.DataFrame({"x": [1.0, 2.0, 3.0, 4.0, None]})
+
+    result = df.select(
+        pl.col("x").era.truncate(prob=None, p_low=0.005, quantile_method="linear")
+    )
+
+    assert result["x"].to_list() == [None, 2.0, 3.0, 4.0, None]
+
+
+@pytest.mark.parametrize("method", ["winsorize", "truncate"])
+def test_tail_helpers_reject_unknown_quantile_method(method):
+    with pytest.raises(ValueError, match="quantile_method"):
+        getattr(pl.col("x").era, method)(quantile_method="unknown")
+
+
 def test_winsorize_matches_r_type_2_on_discontinuities():
     df = pl.DataFrame({"x": [1.0, 2.0, 3.0, 4.0]})
 

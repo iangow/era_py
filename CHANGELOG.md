@@ -4,6 +4,12 @@ Release notes cover version 0.0.32 onward. Dates are the dates of publication on
 [PyPI](https://pypi.org/project/era-py/#history). For earlier changes, see the
 [commit history](https://github.com/iangow/era_py/commits/main/).
 
+## Version 0.0.38 (2026-11-26)
+
+- Added `quantile_method="linear"` to `.era.winsorize()` and `.era.truncate()`
+  for Polars' linear quantile interpolation. The default remains R's type 2
+  quantile rule.
+
 ## Version 0.0.37 (2026-11-19)
 
 - Explicitly reject stock, market, and size returns below −100% in the Ibis

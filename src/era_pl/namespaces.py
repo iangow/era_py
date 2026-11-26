@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from functools import partial
+from typing import Literal
 
 import polars as pl
 
@@ -55,18 +57,14 @@ def _quantile_type2(expr: pl.Expr, prob: float) -> pl.Expr:
     )
 
 
-def _resolve_tail_probs(
+def _tail_cutoffs(
+    expr: pl.Expr,
     prob: float | None,
     p_low: float | None,
     p_high: float | None,
-) -> tuple[float, float]:
-    """Resolve tail probabilities using the same defaults as ``farr::winsorize()``.
-
-    ``prob`` supplies the symmetric default cutoffs. Explicit ``p_low`` and
-    ``p_high`` override those defaults when provided. This argument handling is
-    pure Python and negligible relative to the quantile expressions themselves.
-    """
-
+    quantile_method: Literal["type2", "linear"],
+) -> tuple[pl.Expr | None, pl.Expr | None]:
+    """Build the requested tail cutoffs, honoring explicit probabilities."""
     if p_low is None and prob is not None:
         p_low = prob
     if p_high is None and prob is not None:
@@ -77,7 +75,16 @@ def _resolve_tail_probs(
             "At least one of `prob`, `p_low`, or `p_high` must be supplied."
         )
 
-    return p_low, p_high
+    if quantile_method == "type2":
+        quantile = partial(_quantile_type2, expr)
+    elif quantile_method == "linear":
+        quantile = partial(expr.quantile, interpolation="linear")
+    else:
+        raise ValueError("quantile_method must be 'type2' or 'linear'.")
+
+    lower = quantile(p_low) if p_low is not None else None
+    upper = quantile(p_high) if p_high is not None else None
+    return lower, upper
 
 
 @pl.api.register_expr_namespace("era")
@@ -123,25 +130,26 @@ class EraExpr:
         prob: float | None = 0.01,
         p_low: float | None = None,
         p_high: float | None = None,
+        *,
+        quantile_method: Literal["type2", "linear"] = "type2",
     ) -> pl.Expr:
-        """Clip values to type-2 quantile cutoffs, following ``farr::winsorize()``.
+        """Clip values to the requested quantile cutoffs.
 
-        Argument handling mirrors the R helper:
+        The default `quantile_method="type2"` follows `farr::winsorize()`.
+        Use `quantile_method="linear"` for Polars' linear interpolation.
 
-        - ``winsorize(prob=0.01)`` is equivalent to
-          ``winsorize(p_low=0.01, p_high=0.99)``.
-        - If ``p_low`` and/or ``p_high`` are supplied, those explicit cutoffs are
-          used in preference to the defaults implied by ``prob``.
-        - If ``prob=None``, only the explicitly supplied side(s) are applied, so
-          one-sided winsorization is possible.
+        - `winsorize(prob=0.01)` is equivalent to
+          `winsorize(p_low=0.01, p_high=0.99)`.
+        - Explicit `p_low` and `p_high` override the corresponding defaults
+          implied by `prob`.
+        - With `prob=None`, only the explicitly supplied sides are applied.
         """
-
-        p_low, p_high = _resolve_tail_probs(prob, p_low, p_high)
+        lower, upper = _tail_cutoffs(self._expr, prob, p_low, p_high, quantile_method)
         out = self._expr
-        if p_low is not None:
-            out = out.clip(lower_bound=_quantile_type2(self._expr, p_low))
-        if p_high is not None:
-            out = out.clip(upper_bound=_quantile_type2(self._expr, p_high))
+        if lower is not None:
+            out = out.clip(lower_bound=lower)
+        if upper is not None:
+            out = out.clip(upper_bound=upper)
         return out.name.keep()
 
     def truncate(
@@ -149,18 +157,19 @@ class EraExpr:
         prob: float | None = 0.01,
         p_low: float | None = None,
         p_high: float | None = None,
+        *,
+        quantile_method: Literal["type2", "linear"] = "type2",
     ) -> pl.Expr:
-        """Set values outside type-2 quantile cutoffs to null.
+        """Set values outside the requested quantile cutoffs to null.
 
-        Argument resolution matches :meth:`winsorize`.
+        Argument resolution and quantile methods match :meth:`winsorize`.
         """
-
-        p_low, p_high = _resolve_tail_probs(prob, p_low, p_high)
+        lower, upper = _tail_cutoffs(self._expr, prob, p_low, p_high, quantile_method)
         keep = pl.lit(True)
-        if p_low is not None:
-            keep = keep & (self._expr >= _quantile_type2(self._expr, p_low))
-        if p_high is not None:
-            keep = keep & (self._expr <= _quantile_type2(self._expr, p_high))
+        if lower is not None:
+            keep = keep & (self._expr >= lower)
+        if upper is not None:
+            keep = keep & (self._expr <= upper)
         return pl.when(keep).then(self._expr).otherwise(None).name.keep()
 
     def div_if_pos(self, other: str | pl.Expr) -> pl.Expr:
