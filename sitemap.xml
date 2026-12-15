@@ -2,294 +2,294 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://iangow.github.io/era_py/datasets/zhang_2007_windows.html</loc>
-    <lastmod>2026-10-19T21:12:28.072Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.770Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/undisclosed_names.html</loc>
-    <lastmod>2026-10-19T21:12:28.072Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.770Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/state_hq.html</loc>
-    <lastmod>2026-10-19T21:12:28.072Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.770Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/sho_r3000_sample.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.770Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/sho_r3000.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.770Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/llz_2018.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.770Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/iliev_2010.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.769Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/gvkey_ciks.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.769Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/fhk_firm_years.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.769Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/cmsw_2018.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.769Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/by_tag_year.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.769Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/aus_banks.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.769Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/aus_bank_funds.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.769Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/aaer_firm_year.html</loc>
-    <lastmod>2026-10-19T21:12:28.070Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.768Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/spline_smooth.html</loc>
-    <lastmod>2026-10-19T21:12:27.777Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.432Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/sec_resolve_user_agent.html</loc>
-    <lastmod>2026-10-19T21:12:27.781Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.437Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/sec_index_update_all.html</loc>
-    <lastmod>2026-10-19T21:12:27.782Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.439Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/sec_index_targets.html</loc>
-    <lastmod>2026-10-19T21:12:27.782Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.438Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/sec_get_index.html</loc>
-    <lastmod>2026-10-19T21:12:27.781Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.437Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/rdplot.html</loc>
-    <lastmod>2026-10-19T21:12:27.778Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.433Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/predict_proba_series.html</loc>
-    <lastmod>2026-10-19T21:12:27.774Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.428Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/pandas-ibis.html</loc>
-    <lastmod>2026-10-19T21:12:27.787Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.445Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/namespaces.EraExpr.html</loc>
-    <lastmod>2026-10-19T21:12:27.776Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.430Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/modelsummary.html</loc>
-    <lastmod>2026-10-19T21:12:27.777Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.431Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/models.BoostModel.html</loc>
-    <lastmod>2026-10-19T21:12:27.774Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.428Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/load_farr_rda.html</loc>
-    <lastmod>2026-10-19T21:12:27.767Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.420Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/index.html</loc>
-    <lastmod>2026-10-19T21:12:27.761Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.414Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/get_test_scores.html</loc>
-    <lastmod>2026-10-19T21:12:27.772Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.426Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/get_me_breakpoints.html</loc>
-    <lastmod>2026-10-19T21:12:27.770Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.423Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/get_got_data.html</loc>
-    <lastmod>2026-10-19T21:12:27.772Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.426Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/get_ff_daily_factors.html</loc>
-    <lastmod>2026-10-19T21:12:27.769Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.422Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/get_annc_dates.html</loc>
-    <lastmod>2026-10-19T21:12:27.767Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.420Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/ensure_lm_10x_summary_parquet.html</loc>
-    <lastmod>2026-10-19T21:12:27.770Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.424Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/data_info.html</loc>
-    <lastmod>2026-10-19T21:12:27.766Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.419Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/cast_decimals.html</loc>
-    <lastmod>2026-10-19T21:12:27.769Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.422Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/NumberedLines.html</loc>
-    <lastmod>2026-10-19T21:12:27.780Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.436Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/index.html</loc>
-    <lastmod>2026-10-19T21:10:39.098Z</lastmod>
+    <lastmod>2026-12-15T14:23:38.547Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/news/index.html</loc>
-    <lastmod>2026-10-19T21:09:56.615Z</lastmod>
+    <lastmod>2026-12-15T14:23:38.547Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/available_data.html</loc>
-    <lastmod>2026-10-19T21:12:27.766Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.418Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/data_catalog.html</loc>
-    <lastmod>2026-10-19T21:12:27.766Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.419Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/drive_download.html</loc>
-    <lastmod>2026-10-19T21:12:27.770Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.423Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/fit_test_score_panel.html</loc>
-    <lastmod>2026-10-19T21:12:27.773Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.427Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/get_event_dates.html</loc>
-    <lastmod>2026-10-19T21:12:27.768Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.421Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/get_ff_ind.html</loc>
-    <lastmod>2026-10-19T21:12:27.769Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.422Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/get_idd_periods.html</loc>
-    <lastmod>2026-10-19T21:12:27.773Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.427Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/get_size_rets_monthly.html</loc>
-    <lastmod>2026-10-19T21:12:27.770Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.423Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/get_trading_dates.html</loc>
-    <lastmod>2026-10-19T21:12:27.767Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.420Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/load_data.html</loc>
-    <lastmod>2026-10-19T21:12:27.767Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.419Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/load_parquet.html</loc>
-    <lastmod>2026-10-19T21:12:27.768Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.421Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/models.ConstantProbModel.html</loc>
-    <lastmod>2026-10-19T21:12:27.775Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.429Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/namespaces.EraDataFrame.html</loc>
-    <lastmod>2026-10-19T21:12:27.776Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.431Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/ols_dropcollinear.html</loc>
-    <lastmod>2026-10-19T21:12:27.771Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.424Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/plotnine_star.html</loc>
-    <lastmod>2026-10-19T21:12:27.778Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.433Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/ptime.html</loc>
-    <lastmod>2026-10-19T21:12:27.780Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.436Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/rusboost.html</loc>
-    <lastmod>2026-10-19T21:12:27.774Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.427Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/sec_index_available_update.html</loc>
-    <lastmod>2026-10-19T21:12:27.781Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.438Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/sec_index_update.html</loc>
-    <lastmod>2026-10-19T21:12:27.782Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.438Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/sec_parse_company_bytes.html</loc>
-    <lastmod>2026-10-19T21:12:27.781Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.437Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/reference/show_typst.html</loc>
-    <lastmod>2026-10-19T21:12:27.777Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.432Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/aaer_dates.html</loc>
-    <lastmod>2026-10-19T21:12:28.070Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.768Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/apple_events.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.768Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/aus_bank_rets.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.769Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/bloomfield_2021.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.769Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/camp_attendance.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.769Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/comp.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.769Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/fhk_pilot.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.769Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/idd_dates.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.769Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/index.html</loc>
-    <lastmod>2026-10-19T21:12:28.072Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.770Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/michels_2017.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.770Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/sho_r3000_gvkeys.html</loc>
-    <lastmod>2026-10-19T21:12:28.071Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.770Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/sho_tickers.html</loc>
-    <lastmod>2026-10-19T21:12:28.072Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.770Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/test_scores.html</loc>
-    <lastmod>2026-10-19T21:12:28.072Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.770Z</lastmod>
   </url>
   <url>
     <loc>https://iangow.github.io/era_py/datasets/zhang_2007_events.html</loc>
-    <lastmod>2026-10-19T21:12:28.072Z</lastmod>
+    <lastmod>2026-12-15T14:24:27.770Z</lastmod>
   </url>
 </urlset>

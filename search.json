@@ -692,7 +692,7 @@
     "href": "reference/namespaces.EraExpr.html#methods",
     "title": "namespaces.EraExpr",
     "section": "Methods",
-    "text": "Methods\n\n\n\nName\nDescription\n\n\n\n\ndiv_if_pos\nDivide by other only when the denominator is strictly positive.\n\n\nntile\nAssign observations to n approximately equal-sized buckets.\n\n\ntruncate\nSet values outside type-2 quantile cutoffs to null.\n\n\nwinsorize\nClip values to type-2 quantile cutoffs, following farr::winsorize().\n\n\n\n\ndiv_if_pos\nera_pl.namespaces.EraExpr.div_if_pos(other)\nDivide by other only when the denominator is strictly positive.\nThe result is null when the denominator is zero, negative, or null. This is convenient for ratio construction in accounting-style pipelines where non-positive denominators are usually treated as invalid.\n\n\nntile\nera_pl.namespaces.EraExpr.ntile(n)\nAssign observations to n approximately equal-sized buckets.\nThis mirrors the common SQL/R ntile idea and is typically used with .over(...) to create within-group deciles, quintiles, and similar ranked portfolios. Null values remain null and are excluded when bucket sizes are calculated.\n\n\ntruncate\nera_pl.namespaces.EraExpr.truncate(prob=0.01, p_low=None, p_high=None)\nSet values outside type-2 quantile cutoffs to null.\nArgument resolution matches :meth:winsorize.\n\n\nwinsorize\nera_pl.namespaces.EraExpr.winsorize(prob=0.01, p_low=None, p_high=None)\nClip values to type-2 quantile cutoffs, following farr::winsorize().\nArgument handling mirrors the R helper:\n\nwinsorize(prob=0.01) is equivalent to winsorize(p_low=0.01, p_high=0.99).\nIf p_low and/or p_high are supplied, those explicit cutoffs are used in preference to the defaults implied by prob.\nIf prob=None, only the explicitly supplied side(s) are applied, so one-sided winsorization is possible.",
+    "text": "Methods\n\n\n\nName\nDescription\n\n\n\n\ndiv_if_pos\nDivide by other only when the denominator is strictly positive.\n\n\nntile\nAssign observations to n approximately equal-sized buckets.\n\n\ntruncate\nSet values outside the requested quantile cutoffs to null.\n\n\nwinsorize\nClip values to the requested quantile cutoffs.\n\n\n\n\ndiv_if_pos\nera_pl.namespaces.EraExpr.div_if_pos(other)\nDivide by other only when the denominator is strictly positive.\nThe result is null when the denominator is zero, negative, or null. This is convenient for ratio construction in accounting-style pipelines where non-positive denominators are usually treated as invalid.\n\n\nntile\nera_pl.namespaces.EraExpr.ntile(n)\nAssign observations to n approximately equal-sized buckets.\nThis mirrors the common SQL/R ntile idea and is typically used with .over(...) to create within-group deciles, quintiles, and similar ranked portfolios. Null values remain null and are excluded when bucket sizes are calculated.\n\n\ntruncate\nera_pl.namespaces.EraExpr.truncate(\n    prob=0.01,\n    p_low=None,\n    p_high=None,\n    *,\n    quantile_method='type2',\n)\nSet values outside the requested quantile cutoffs to null.\nArgument resolution and quantile methods match :meth:winsorize.\n\n\nwinsorize\nera_pl.namespaces.EraExpr.winsorize(\n    prob=0.01,\n    p_low=None,\n    p_high=None,\n    *,\n    quantile_method='type2',\n)\nClip values to the requested quantile cutoffs.\nThe default quantile_method=\"type2\" follows farr::winsorize(). Use quantile_method=\"linear\" for Polars’ linear interpolation.\n\nwinsorize(prob=0.01) is equivalent to winsorize(p_low=0.01, p_high=0.99).\nExplicit p_low and p_high override the corresponding defaults implied by prob.\nWith prob=None, only the explicitly supplied sides are applied.",
     "crumbs": [
       "Reference",
       "Polars expression and dataframe methods",
@@ -1046,6 +1046,34 @@
     "text": "Release notes cover version 0.0.32 onward. Dates are the dates of publication on PyPI. For earlier changes, see the commit history."
   },
   {
+    "objectID": "news/index.html#version-0.0.39-2026-12-15",
+    "href": "news/index.html#version-0.0.39-2026-12-15",
+    "title": "Changelog",
+    "section": "Version 0.0.39 (2026-12-15)",
+    "text": "Version 0.0.39 (2026-12-15)\n\nThe grade column in test_scores is now stored as a 32-bit integer. Both the Polars and pandas loaders return integer grades without a cast. The student identifiers, grades and scores are unchanged."
+  },
+  {
+    "objectID": "news/index.html#version-0.0.38-2026-11-26",
+    "href": "news/index.html#version-0.0.38-2026-11-26",
+    "title": "Changelog",
+    "section": "Version 0.0.38 (2026-11-26)",
+    "text": "Version 0.0.38 (2026-11-26)\n\nAdded quantile_method=\"linear\" to .era.winsorize() and .era.truncate() for Polars’ linear quantile interpolation. The default remains R’s type 2 quantile rule."
+  },
+  {
+    "objectID": "news/index.html#version-0.0.37-2026-11-19",
+    "href": "news/index.html#version-0.0.37-2026-11-19",
+    "title": "Changelog",
+    "section": "Version 0.0.37 (2026-11-19)",
+    "text": "Version 0.0.37 (2026-11-19)\n\nExplicitly reject stock, market, and size returns below −100% in the Ibis event-return helper, including on DuckDB 2.0. Exactly −100% and missing returns are treated as before. Only observations within event windows are validated."
+  },
+  {
+    "objectID": "news/index.html#version-0.0.36-2026-11-19",
+    "href": "news/index.html#version-0.0.36-2026-11-19",
+    "title": "Changelog",
+    "section": "Version 0.0.36 (2026-11-19)",
+    "text": "Version 0.0.36 (2026-11-19)\n\nSynchronized apple_events with farr. The dataset contains 76 Apple media events from January 2005 through September 2026, with the original date columns and updated source metadata."
+  },
+  {
     "objectID": "news/index.html#version-0.0.35-2026-10-15",
     "href": "news/index.html#version-0.0.35-2026-10-15",
     "title": "Changelog",
@@ -1370,7 +1398,7 @@
     "href": "datasets/apple_events.html",
     "title": "Dates for Apple Events",
     "section": "",
-    "text": "A data set containing the dates of Apple media events since 2005."
+    "text": "A data set containing the dates of Apple media events from January 2005 through September 2026. Wikipedia event headings are supplemented by documented historical entries and date corrections checked against Apple announcements. WWDC dates cover the full conference."
   },
   {
     "objectID": "datasets/apple_events.html#usage",
@@ -1384,7 +1412,7 @@
     "href": "datasets/apple_events.html#format",
     "title": "Dates for Apple Events",
     "section": "Format",
-    "text": "Format\n47 rows and 3 columns. Column types below describe the stored Parquet data; loaders also restore categories and date types using the packaged metadata.\n\n\n\nColumn\nStored type\nDescription\n\n\n\n\nevent\nstring\nDescription of event\n\n\nevent_date\ndate32[day]\nFirst date of event\n\n\nend_event_date\ndate32[day]\nLast date of event"
+    "text": "Format\n76 rows and 3 columns. Column types below describe the stored Parquet data; loaders also restore categories and date types using the packaged metadata.\n\n\n\nColumn\nStored type\nDescription\n\n\n\n\nevent\nstring\nDescription of event\n\n\nevent_date\ndate32[day]\nFirst date of event\n\n\nend_event_date\ndate32[day]\nLast date of event"
   },
   {
     "objectID": "datasets/apple_events.html#source",
@@ -1545,7 +1573,7 @@
     "href": "datasets/index.html",
     "title": "Packaged datasets",
     "section": "",
-    "text": "Both era_py and era_pl load the same packaged data. Use load_data(name) to load a dataset and data_info(name) to inspect its documentation without loading the observations.\n\n\n\nDataset\nDescription\nRows\nColumns\n\n\n\n\naaer_dates\nAAER dates from SEC\n3,386\n4\n\n\naaer_firm_year\nAAERs from Bao et al. (2020)\n415\n4\n\n\napple_events\nDates for Apple Events\n47\n3\n\n\naus_bank_funds\nAustralian bank fundamental data\n283\n7\n\n\naus_bank_rets\nAustralian bank stock market data\n3,047\n4\n\n\naus_banks\nAustralian banks\n10\n3\n\n\nbloomfield_2021\nFirm-years in RDD analysis of Bloomfield (2021)\n1,855\n2\n\n\nby_tag_year\nTags on StackOverflow\n40,518\n4\n\n\ncamp_attendance\nCamp attendance\n1,000\n2\n\n\ncmsw_2018\nData for CMSW\n1,133\n31\n\n\ncomp\nData on accruals and auditor choice\n16,237\n14\n\n\nfhk_firm_years\nFirm-years for replication of Fang, Huang and Karpoff (2016)\n60,272\n2\n\n\nfhk_pilot\nTreatment indicators for SHO pilot firms\n3,030\n4\n\n\ngvkey_ciks\nGVKEY-CIK links\n49,089\n5\n\n\nidd_dates\nDates for Inevitable Disclosure Doctrine (IDD)\n24\n3\n\n\niliev_2010\nData on public float\n7,214\n9\n\n\nllz_2018\nGVKEYs used in Li, Lin and Zhang (2018).\n5,830\n1\n\n\nmichels_2017\nData on firms suffering natural disasters\n423\n12\n\n\nsho_r3000\nRussell 3000 stocks at time of SEC Reg SHO sample formation\n3,000\n2\n\n\nsho_r3000_gvkeys\nRussell 3000 sample used by SEC with GVKEYs\n2,951\n4\n\n\nsho_r3000_sample\nRussell 3000 sample used by SEC\n2,954\n3\n\n\nsho_tickers\nTickers of pilot firms for Reg SHO\n986\n2\n\n\nstate_hq\nData on firm headquarters based on SEC EDGAR filings\n53,133\n4\n\n\ntest_scores\nTest scores\n4,000\n3\n\n\nundisclosed_names\nCustomer names that represent non-disclosures\n460\n2\n\n\nzhang_2007_events\nEvent dates from Zhang (2007)\n30\n3\n\n\nzhang_2007_windows\nEvent windows from Zhang (2007)\n17\n3"
+    "text": "Both era_py and era_pl load the same packaged data. Use load_data(name) to load a dataset and data_info(name) to inspect its documentation without loading the observations.\n\n\n\nDataset\nDescription\nRows\nColumns\n\n\n\n\naaer_dates\nAAER dates from SEC\n3,386\n4\n\n\naaer_firm_year\nAAERs from Bao et al. (2020)\n415\n4\n\n\napple_events\nDates for Apple Events\n76\n3\n\n\naus_bank_funds\nAustralian bank fundamental data\n283\n7\n\n\naus_bank_rets\nAustralian bank stock market data\n3,047\n4\n\n\naus_banks\nAustralian banks\n10\n3\n\n\nbloomfield_2021\nFirm-years in RDD analysis of Bloomfield (2021)\n1,855\n2\n\n\nby_tag_year\nTags on StackOverflow\n40,518\n4\n\n\ncamp_attendance\nCamp attendance\n1,000\n2\n\n\ncmsw_2018\nData for CMSW\n1,133\n31\n\n\ncomp\nData on accruals and auditor choice\n16,237\n14\n\n\nfhk_firm_years\nFirm-years for replication of Fang, Huang and Karpoff (2016)\n60,272\n2\n\n\nfhk_pilot\nTreatment indicators for SHO pilot firms\n3,030\n4\n\n\ngvkey_ciks\nGVKEY-CIK links\n49,089\n5\n\n\nidd_dates\nDates for Inevitable Disclosure Doctrine (IDD)\n24\n3\n\n\niliev_2010\nData on public float\n7,214\n9\n\n\nllz_2018\nGVKEYs used in Li, Lin and Zhang (2018).\n5,830\n1\n\n\nmichels_2017\nData on firms suffering natural disasters\n423\n12\n\n\nsho_r3000\nRussell 3000 stocks at time of SEC Reg SHO sample formation\n3,000\n2\n\n\nsho_r3000_gvkeys\nRussell 3000 sample used by SEC with GVKEYs\n2,951\n4\n\n\nsho_r3000_sample\nRussell 3000 sample used by SEC\n2,954\n3\n\n\nsho_tickers\nTickers of pilot firms for Reg SHO\n986\n2\n\n\nstate_hq\nData on firm headquarters based on SEC EDGAR filings\n53,133\n4\n\n\ntest_scores\nTest scores\n4,000\n3\n\n\nundisclosed_names\nCustomer names that represent non-disclosures\n460\n2\n\n\nzhang_2007_events\nEvent dates from Zhang (2007)\n30\n3\n\n\nzhang_2007_windows\nEvent windows from Zhang (2007)\n17\n3"
   },
   {
     "objectID": "datasets/michels_2017.html",
@@ -1650,7 +1678,7 @@
     "href": "datasets/test_scores.html#format",
     "title": "Test scores",
     "section": "Format",
-    "text": "Format\n4,000 rows and 3 columns. Column types below describe the stored Parquet data; loaders also restore categories and date types using the packaged metadata.\n\n\n\nColumn\nStored type\nDescription\n\n\n\n\nid\nint32\nStudent identifier\n\n\ngrade\ndouble\nSchool grade at time of test\n\n\nscore\ndouble\nTest score\n\n\n\nRelated R documentation."
+    "text": "Format\n4,000 rows and 3 columns. Column types below describe the stored Parquet data; loaders also restore categories and date types using the packaged metadata.\n\n\n\nColumn\nStored type\nDescription\n\n\n\n\nid\nint32\nStudent identifier\n\n\ngrade\nint32\nSchool grade at time of test\n\n\nscore\ndouble\nTest score\n\n\n\nRelated R documentation."
   },
   {
     "objectID": "datasets/zhang_2007_events.html",
