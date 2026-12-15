@@ -2,7 +2,7 @@
   "factor_levels": {},
   "original_classes": {
     "id": "integer",
-    "grade": "numeric",
+    "grade": "integer",
     "score": "numeric"
   },
   "documentation": {
@@ -15,5 +15,9 @@
       "grade": "School grade at time of test",
       "score": "Test score"
     }
+  },
+  "farr_source": {
+    "file": "test_scores.rda",
+    "md5": "55309d9f62275e3e5c596f9ac1061aed"
   }
 }

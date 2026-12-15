@@ -19,6 +19,18 @@ def test_load_data_smoke_polars():
     assert df.height > 0
 
 
+def test_test_scores_integer_grades():
+    from era_py import load_data as pandas_load_data
+
+    scores = load_data("test_scores")
+    assert scores.schema["grade"] == pl.Int32
+    assert scores["grade"].value_counts().sort("grade").rows() == [
+        (5, 1000), (6, 1000), (7, 1000), (8, 1000)
+    ]
+    assert_frame_equal(scores, load_data("test_scores", restore_categories=False))
+    assert_frame_equal(scores, pl.from_pandas(pandas_load_data("test_scores")))
+
+
 def test_dataset_metadata_api_is_shared_with_pandas_namespace():
     from era_py import data_catalog as pandas_catalog
     from era_py import data_info as pandas_info

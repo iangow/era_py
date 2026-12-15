@@ -4,6 +4,12 @@ Release notes cover version 0.0.32 onward. Dates are the dates of publication on
 [PyPI](https://pypi.org/project/era-py/#history). For earlier changes, see the
 [commit history](https://github.com/iangow/era_py/commits/main/).
 
+## Version 0.0.39 (2026-12-15)
+
+- The `grade` column in `test_scores` is now stored as a 32-bit integer.
+  Both the Polars and pandas loaders return integer grades without a cast.
+  The student identifiers, grades and scores are unchanged.
+
 ## Version 0.0.38 (2026-11-26)
 
 - Added `quantile_method="linear"` to `.era.winsorize()` and `.era.truncate()`
