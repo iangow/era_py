@@ -351,6 +351,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#installation" id="toc-installation" class="nav-link active" data-scroll-target="#installation">Installation</a></li>
   <li><a href="#packaged-data" id="toc-packaged-data" class="nav-link" data-scroll-target="#packaged-data">Packaged data</a></li>
+  <li><a href="#local-parquet" id="toc-local-parquet" class="nav-link" data-scroll-target="#local-parquet">Local Parquet files</a>
+  <ul class="collapse">
+  <li><a href="#reusing-the-10x-summaries" id="toc-reusing-the-10x-summaries" class="nav-link" data-scroll-target="#reusing-the-10x-summaries">Reusing the 10X Summaries</a></li>
+  </ul></li>
   <li><a href="#polars-helpers" id="toc-polars-helpers" class="nav-link" data-scroll-target="#polars-helpers">Polars helpers</a></li>
   <li><a href="#pandas-and-ibis-api" id="toc-pandas-and-ibis-api" class="nav-link" data-scroll-target="#pandas-and-ibis-api">Pandas and Ibis API</a></li>
   </ul>
@@ -402,14 +406,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>camp_info <span class="op">=</span> data_info(<span class="st">"camp_attendance"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>data_info(name)</code> returns a dataset’s description, source, dimensions, schema, and variable definitions without loading its observations. Use <code>data_catalog()</code> to inspect every packaged dataset.</p>
 </section>
+<section id="local-parquet" class="level2">
+<h2 class="anchored" data-anchor-id="local-parquet">Local Parquet files</h2>
+<p>Suppose you normally keep your data in <code>~/pq_data</code>, but want one project to use a particular snapshot. Even if your shell exports <code>DATA_DIR=~/pq_data</code>, you can put the following line in that project’s <code>.env</code> file.</p>
+<pre class="dotenv"><code>DATA_DIR=~/snapshots/2023</code></pre>
+<p>The first call below reads <code>comp/company.parquet</code> from the snapshot. The second uses a different directory for that call only.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> era_pl <span class="im">import</span> load_parquet</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>company <span class="op">=</span> load_parquet(<span class="st">"company"</span>, <span class="st">"comp"</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>other <span class="op">=</span> load_parquet(<span class="st">"company"</span>, <span class="st">"comp"</span>, data_dir<span class="op">=</span><span class="st">"~/pq_data"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For both the Polars and Ibis versions of <code>load_parquet()</code>, an explicit <code>data_dir</code> takes priority. Otherwise the function looks for <code>DATA_DIR</code> in the nearest <code>.env</code>, starting in the working directory and searching up through its parents. If that file lacks the key or there is no file, the function uses <code>DATA_DIR</code> from the shell. Supply a directory by one of these methods before reading local data.</p>
+<p>The same order applies to <code>user_agent</code> (<code>USER_AGENT</code>) for SEC requests and <code>raw_data_dir</code> (<code>RAW_DATA_DIR</code>) for the Loughran-McDonald CSV file. Each call reads the current settings without changing <code>os.environ</code>. In the example above, <code>os.getenv("DATA_DIR")</code> still reports <code>~/pq_data</code>. To skip project settings, set <code>PYTHON_DOTENV_DISABLED=1</code> in the environment before running Python.</p>
+<section id="reusing-the-10x-summaries" class="level3">
+<h3 class="anchored" data-anchor-id="reusing-the-10x-summaries">Reusing the 10X Summaries</h3>
+<p><code>era_pl.ensure_lm_10x_summary_parquet()</code> reuses the Parquet file in <code>DATA_DIR/glms</code>. If you keep separate Parquet directories for the book and the exercises, set <code>RAW_DATA_DIR</code> to the same directory in both projects before the first download. Each project can then build its own Parquet file from one CSV.</p>
+<p>If Google Drive limits downloads, you can use an existing copy of the <a href="https://drive.google.com/file/d/1puReWu4AMuV0jfWTrrf8IbzNNEU6kfpo/view">1993–2023 CSV</a>. Save it as <code>glms/lm_10x_summary.csv</code> under <code>RAW_DATA_DIR</code> or, if that is unset, under <code>DATA_DIR</code>. Rerun the function without <code>overwrite=True</code>. The browser link can also be subject to the limit, so you may need to try again later.</p>
+</section>
+</section>
 <section id="polars-helpers" class="level2">
 <h2 class="anchored" data-anchor-id="polars-helpers">Polars helpers</h2>
 <p>Importing <code>era_pl</code> also registers the <code>.era</code> namespace on Polars expressions and dataframes. For example, form quantile groups with:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> era_pl</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> pl.DataFrame({<span class="st">"value"</span>: [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]})</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>data.with_columns(bucket<span class="op">=</span>pl.col(<span class="st">"value"</span>).era.ntile(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> era_pl</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> pl.DataFrame({<span class="st">"value"</span>: [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]})</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>data.with_columns(bucket<span class="op">=</span>pl.col(<span class="st">"value"</span>).era.ntile(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The <a href="./reference/index.html">reference</a> groups functions for event dates, data retrieval, models, data cleaning, tables, plots, and SEC indexes.</p>
 </section>
 <section id="pandas-and-ibis-api" class="level2">

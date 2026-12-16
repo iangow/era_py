@@ -380,7 +380,7 @@
     "href": "reference/sec_resolve_user_agent.html",
     "title": "sec_resolve_user_agent",
     "section": "",
-    "text": "era_pl.sec_resolve_user_agent(user_agent=None)",
+    "text": "era_pl.sec_resolve_user_agent(user_agent=None)\nReturn the identifying header for SEC requests.\nSupply user_agent explicitly or set USER_AGENT in the nearest .env or in the shell, in that order.",
     "crumbs": [
       "Reference",
       "SEC indexes",
@@ -404,7 +404,7 @@
     "href": "reference/sec_index_targets.html",
     "title": "sec_index_targets",
     "section": "",
-    "text": "era_pl.sec_index_targets()",
+    "text": "era_pl.sec_index_targets()\nList the years and quarters from 1993 Q1 through yesterday’s quarter.",
     "crumbs": [
       "Reference",
       "SEC indexes",
@@ -416,7 +416,7 @@
     "href": "reference/sec_get_index.html",
     "title": "sec_get_index",
     "section": "",
-    "text": "era_pl.sec_get_index(\n    year,\n    quarter,\n    overwrite=False,\n    data_dir=None,\n    schema='edgar',\n    user_agent=None,\n    last_modified=None,\n)",
+    "text": "era_pl.sec_get_index(\n    year,\n    quarter,\n    overwrite=False,\n    data_dir=None,\n    schema='edgar',\n    user_agent=None,\n    last_modified=None,\n)\nDownload one quarterly EDGAR index and return a lazy scan of its Parquet file.\nExisting files are reused without contacting the SEC unless overwrite=True. The data_dir and user_agent arguments take priority over DATA_DIR and USER_AGENT in the nearest .env, followed by the shell. The search starts in the working directory and proceeds up through its parents.",
     "crumbs": [
       "Reference",
       "SEC indexes",
@@ -584,7 +584,7 @@
     "href": "reference/pandas-ibis.html#era_py.load_parquet",
     "title": "Pandas and Ibis API",
     "section": "load_parquet",
-    "text": "load_parquet\nera_py.load_parquet(con, table, schema, data_dir=None)",
+    "text": "load_parquet\nera_py.load_parquet(con, table, schema, data_dir=None)\nRead a Parquet table using the supplied Ibis connection.\nAn explicit data_dir takes priority, followed by DATA_DIR in the nearest .env and then the shell. The search starts in the working directory and proceeds up through its parents.",
     "crumbs": [
       "Reference",
       "Pandas and Ibis API",
@@ -762,7 +762,7 @@
     "href": "reference/index.html#polars-external-data",
     "title": "Function reference",
     "section": "Polars external data",
-    "text": "Polars external data\nThese functions retrieve data from external services.\n\n\n\nget_ff_daily_factors\nDownload Ken French daily factor data as a Polars DataFrame.\n\n\nget_ff_ind\nDownload Fama-French SIC industry definitions for a given scheme.\n\n\nget_size_rets_monthly\nDownload Ken French monthly size-portfolio returns as a LazyFrame.\n\n\nget_me_breakpoints\nDownload Ken French market-equity breakpoints as a LazyFrame.\n\n\ndrive_download\n\n\n\nensure_lm_10x_summary_parquet",
+    "text": "Polars external data\nThese functions retrieve data from external services.\n\n\n\nget_ff_daily_factors\nDownload Ken French daily factor data as a Polars DataFrame.\n\n\nget_ff_ind\nDownload Fama-French SIC industry definitions for a given scheme.\n\n\nget_size_rets_monthly\nDownload Ken French monthly size-portfolio returns as a LazyFrame.\n\n\nget_me_breakpoints\nDownload Ken French market-equity breakpoints as a LazyFrame.\n\n\ndrive_download\nDownload a Google Drive file by its ID, creating parent directories.\n\n\nensure_lm_10x_summary_parquet\nReturn the local path to the Loughran-McDonald 10X Summaries Parquet file.",
     "crumbs": [
       "Reference",
       "Function reference"
@@ -806,7 +806,7 @@
     "href": "reference/index.html#sec-indexes",
     "title": "Function reference",
     "section": "SEC indexes",
-    "text": "SEC indexes\nSEC requests require an identifying user agent.\n\n\n\nsec_resolve_user_agent\n\n\n\nsec_parse_company_bytes\n\n\n\nsec_get_index\n\n\n\nsec_index_available_update\n\n\n\nsec_index_targets\n\n\n\nsec_index_update\n\n\n\nsec_index_update_all",
+    "text": "SEC indexes\nSEC requests require an identifying user agent.\n\n\n\nsec_resolve_user_agent\nReturn the identifying header for SEC requests.\n\n\nsec_parse_company_bytes\n\n\n\nsec_get_index\nDownload one quarterly EDGAR index and return a lazy scan of its Parquet file.\n\n\nsec_index_available_update\n\n\n\nsec_index_targets\nList the years and quarters from 1993 Q1 through yesterday’s quarter.\n\n\nsec_index_update\n\n\n\nsec_index_update_all",
     "crumbs": [
       "Reference",
       "Function reference"
@@ -900,7 +900,7 @@
     "href": "reference/ensure_lm_10x_summary_parquet.html",
     "title": "ensure_lm_10x_summary_parquet",
     "section": "",
-    "text": "era_pl.ensure_lm_10x_summary_parquet(\n    data_dir=None,\n    raw_data_dir=None,\n    overwrite=False,\n)",
+    "text": "era_pl.ensure_lm_10x_summary_parquet(\n    data_dir=None,\n    raw_data_dir=None,\n    overwrite=False,\n)\nReturn the local path to the Loughran-McDonald 10X Summaries Parquet file.\nExplicit data_dir and raw_data_dir arguments take priority over DATA_DIR and RAW_DATA_DIR in the nearest .env, followed by the shell. Only DATA_DIR is required.\nThe default is to reuse an existing Parquet file. Otherwise the helper looks for glms/lm_10x_summary.csv under the raw directory, or under the data directory when no raw directory is set. If no CSV is available, it downloads the 1993–2023 file from Google Drive. Downloaded CSVs are temporary unless a raw directory is set. Projects can share one download by setting RAW_DATA_DIR to the same directory. If Google Drive limits downloads, save the CSV at the path shown in the error and rerun this function. Use overwrite=True only to request a fresh download.",
     "crumbs": [
       "Reference",
       "Polars external data",
@@ -1025,6 +1025,13 @@
     "text": "Packaged data\nLoad a dataset and inspect its documentation:\nfrom era_pl import data_info, load_data\n\ncamp = load_data(\"camp_attendance\")\ncamp_info = data_info(\"camp_attendance\")\ndata_info(name) returns a dataset’s description, source, dimensions, schema, and variable definitions without loading its observations. Use data_catalog() to inspect every packaged dataset."
   },
   {
+    "objectID": "index.html#local-parquet",
+    "href": "index.html#local-parquet",
+    "title": "era_pl: empirical research in accounting with Python",
+    "section": "Local Parquet files",
+    "text": "Local Parquet files\nSuppose you normally keep your data in ~/pq_data, but want one project to use a particular snapshot. Even if your shell exports DATA_DIR=~/pq_data, you can put the following line in that project’s .env file.\nDATA_DIR=~/snapshots/2023\nThe first call below reads comp/company.parquet from the snapshot. The second uses a different directory for that call only.\nfrom era_pl import load_parquet\n\ncompany = load_parquet(\"company\", \"comp\")\nother = load_parquet(\"company\", \"comp\", data_dir=\"~/pq_data\")\nFor both the Polars and Ibis versions of load_parquet(), an explicit data_dir takes priority. Otherwise the function looks for DATA_DIR in the nearest .env, starting in the working directory and searching up through its parents. If that file lacks the key or there is no file, the function uses DATA_DIR from the shell. Supply a directory by one of these methods before reading local data.\nThe same order applies to user_agent (USER_AGENT) for SEC requests and raw_data_dir (RAW_DATA_DIR) for the Loughran-McDonald CSV file. Each call reads the current settings without changing os.environ. In the example above, os.getenv(\"DATA_DIR\") still reports ~/pq_data. To skip project settings, set PYTHON_DOTENV_DISABLED=1 in the environment before running Python.\n\nReusing the 10X Summaries\nera_pl.ensure_lm_10x_summary_parquet() reuses the Parquet file in DATA_DIR/glms. If you keep separate Parquet directories for the book and the exercises, set RAW_DATA_DIR to the same directory in both projects before the first download. Each project can then build its own Parquet file from one CSV.\nIf Google Drive limits downloads, you can use an existing copy of the 1993–2023 CSV. Save it as glms/lm_10x_summary.csv under RAW_DATA_DIR or, if that is unset, under DATA_DIR. Rerun the function without overwrite=True. The browser link can also be subject to the limit, so you may need to try again later."
+  },
+  {
     "objectID": "index.html#polars-helpers",
     "href": "index.html#polars-helpers",
     "title": "era_pl: empirical research in accounting with Python",
@@ -1044,6 +1051,13 @@
     "title": "Changelog",
     "section": "",
     "text": "Release notes cover version 0.0.32 onward. Dates are the dates of publication on PyPI. For earlier changes, see the commit history."
+  },
+  {
+    "objectID": "news/index.html#version-0.0.40-2026-12-16",
+    "href": "news/index.html#version-0.0.40-2026-12-16",
+    "title": "Changelog",
+    "section": "Version 0.0.40 (2026-12-16)",
+    "text": "Version 0.0.40 (2026-12-16)\n\ndrive_download() now passes the file ID directly to gdown. This works with both version 5 and version 6, which removed the fuzzy argument.\nThe Polars and Ibis Parquet readers, SEC helpers and 10X Summaries helper now use explicit arguments first, then the nearest .env, then the shell. They leave os.environ unchanged and respect PYTHON_DOTENV_DISABLED=1.\nIf Google Drive limits downloads, ensure_lm_10x_summary_parquet() reports where to save a manual download. With no RAW_DATA_DIR set, it also checks for glms/lm_10x_summary.csv under DATA_DIR."
   },
   {
     "objectID": "news/index.html#version-0.0.39-2026-12-15",
@@ -1130,7 +1144,7 @@
     "href": "reference/drive_download.html",
     "title": "drive_download",
     "section": "",
-    "text": "era_pl.drive_download(file_id, destination)",
+    "text": "era_pl.drive_download(file_id, destination)\nDownload a Google Drive file by its ID, creating parent directories.",
     "crumbs": [
       "Reference",
       "Polars external data",
@@ -1226,7 +1240,7 @@
     "href": "reference/load_parquet.html",
     "title": "load_parquet",
     "section": "",
-    "text": "era_pl.load_parquet(\n    table,\n    schema,\n    data_dir=None,\n    missing_ok=False,\n    convert_decimals=True,\n)\nScan a parquet table from a WRDS-style local data directory.\nschema supplies the subdirectory name and table supplies the file stem. If convert_decimals is True, Decimal columns are cast to Float64 for easier downstream use.",
+    "text": "era_pl.load_parquet(\n    table,\n    schema,\n    data_dir=None,\n    missing_ok=False,\n    convert_decimals=True,\n)\nScan a parquet table from a WRDS-style local data directory.\nschema supplies the subdirectory name and table supplies the file stem. If data_dir is omitted, DATA_DIR in the nearest .env takes precedence over the shell setting. The search starts in the working directory and proceeds up through its parents.\nIf convert_decimals is True, Decimal columns are cast to Float64 for easier downstream use.",
     "crumbs": [
       "Reference",
       "Polars event dates and Parquet",

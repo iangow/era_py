@@ -721,6 +721,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    user_agent<span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    last_modified<span class="op">=</span><span class="va">None</span>,</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Download one quarterly EDGAR index and return a lazy scan of its Parquet file.</p>
+<p>Existing files are reused without contacting the SEC unless <code>overwrite=True</code>. The <code>data_dir</code> and <code>user_agent</code> arguments take priority over <code>DATA_DIR</code> and <code>USER_AGENT</code> in the nearest <code>.env</code>, followed by the shell. The search starts in the working directory and proceeds up through its parents.</p>
 
 
 

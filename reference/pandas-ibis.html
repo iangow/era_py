@@ -910,6 +910,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="era_py.load_parquet" class="level2">
 <h2 class="anchored" data-anchor-id="era_py.load_parquet">load_parquet</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>era_py.load_parquet(con, table, schema, data_dir<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Read a Parquet table using the supplied Ibis connection.</p>
+<p>An explicit <code>data_dir</code> takes priority, followed by <code>DATA_DIR</code> in the nearest <code>.env</code> and then the shell. The search starts in the working directory and proceeds up through its parents.</p>
 </section>
 <section id="era_py.copy_inline" class="level2">
 <h2 class="anchored" data-anchor-id="era_py.copy_inline">copy_inline</h2>

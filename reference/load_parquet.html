@@ -720,7 +720,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    convert_decimals<span class="op">=</span><span class="va">True</span>,</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Scan a parquet table from a WRDS-style local data directory.</p>
-<p><code>schema</code> supplies the subdirectory name and <code>table</code> supplies the file stem. If <code>convert_decimals</code> is <code>True</code>, Decimal columns are cast to <code>Float64</code> for easier downstream use.</p>
+<p><code>schema</code> supplies the subdirectory name and <code>table</code> supplies the file stem. If <code>data_dir</code> is omitted, <code>DATA_DIR</code> in the nearest <code>.env</code> takes precedence over the shell setting. The search starts in the working directory and proceeds up through its parents.</p>
+<p>If <code>convert_decimals</code> is <code>True</code>, Decimal columns are cast to <code>Float64</code> for easier downstream use.</p>
 
 
 
