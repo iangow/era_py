@@ -4,6 +4,18 @@ Release notes cover version 0.0.32 onward. Dates are the dates of publication on
 [PyPI](https://pypi.org/project/era-py/#history). For earlier changes, see the
 [commit history](https://github.com/iangow/era_py/commits/main/).
 
+## Version 0.0.40 (2026-12-16)
+
+- `drive_download()` now passes the file ID directly to `gdown`. This works
+  with both version 5 and version 6, which removed the `fuzzy` argument.
+- The Polars and Ibis Parquet readers, SEC helpers and 10X Summaries
+  helper now use explicit arguments first, then the nearest `.env`, then
+  the shell. They leave `os.environ` unchanged and respect
+  `PYTHON_DOTENV_DISABLED=1`.
+- If Google Drive limits downloads, `ensure_lm_10x_summary_parquet()`
+  reports where to save a manual download. With no `RAW_DATA_DIR` set,
+  it also checks for `glms/lm_10x_summary.csv` under `DATA_DIR`.
+
 ## Version 0.0.39 (2026-12-15)
 
 - The `grade` column in `test_scores` is now stored as a 32-bit integer.

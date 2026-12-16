@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from pathlib import Path
 import uuid
 
 import pandas as pd
@@ -9,8 +8,9 @@ import ibis
 import ibis.backends.postgres
 import ibis.selectors as s
 from ibis import _
-from dotenv import load_dotenv
-import os
+
+from ._settings import resolve_data_dir
+
 
 @ibis.udf.scalar.builtin
 def generate_series(a, b, c) -> ibis.dtype("date"):
@@ -23,10 +23,14 @@ def unnest(a) -> ibis.dtype("date"):
 
 
 def load_parquet(con, table, schema, data_dir=None):
-    if not data_dir:
-        load_dotenv()
-        data_dir = os.path.expanduser(os.environ["DATA_DIR"])
-    df = con.read_parquet(os.path.join(data_dir, schema, f"{table}.parquet"))
+    """Read a Parquet table using the supplied Ibis connection.
+
+    An explicit ``data_dir`` takes priority, followed by ``DATA_DIR`` in the
+    nearest ``.env`` and then the shell. The search starts in the working
+    directory and proceeds up through its parents.
+    """
+    path = resolve_data_dir(data_dir) / schema / f"{table}.parquet"
+    df = con.read_parquet(str(path))
     return cast_decimals(df)
 
 

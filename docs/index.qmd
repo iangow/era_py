@@ -54,6 +54,55 @@ camp_info = data_info("camp_attendance")
 and variable definitions without loading its observations. Use `data_catalog()`
 to inspect every packaged dataset.
 
+## Local Parquet files {#local-parquet}
+
+Suppose you normally keep your data in `~/pq_data`, but want one project
+to use a particular snapshot. Even if your shell exports `DATA_DIR=~/pq_data`,
+you can put the following line in that project's `.env` file.
+
+```dotenv
+DATA_DIR=~/snapshots/2023
+```
+
+The first call below reads `comp/company.parquet` from the snapshot.
+The second uses a different directory for that call only.
+
+```python
+from era_pl import load_parquet
+
+company = load_parquet("company", "comp")
+other = load_parquet("company", "comp", data_dir="~/pq_data")
+```
+
+For both the Polars and Ibis versions of `load_parquet()`, an explicit
+`data_dir` takes priority. Otherwise the function looks for `DATA_DIR` in
+the nearest `.env`, starting in the working directory and searching up through
+its parents. If that file lacks the key or there is no file, the function
+uses `DATA_DIR` from the shell. Supply a directory by one of these methods
+before reading local data.
+
+The same order applies to `user_agent` (`USER_AGENT`) for SEC requests and
+`raw_data_dir` (`RAW_DATA_DIR`) for the Loughran-McDonald CSV file.
+Each call reads the current settings without changing `os.environ`.
+In the example above, `os.getenv("DATA_DIR")` still reports `~/pq_data`.
+To skip project settings, set `PYTHON_DOTENV_DISABLED=1` in the environment
+before running Python.
+
+### Reusing the 10X Summaries
+
+`era_pl.ensure_lm_10x_summary_parquet()` reuses the Parquet file in
+`DATA_DIR/glms`. If you keep separate Parquet directories for the book and
+the exercises, set `RAW_DATA_DIR` to the same directory in both projects
+before the first download. Each project can then build its own Parquet
+file from one CSV.
+
+If Google Drive limits downloads, you can use an existing copy of the
+[1993–2023 CSV](https://drive.google.com/file/d/1puReWu4AMuV0jfWTrrf8IbzNNEU6kfpo/view).
+Save it as `glms/lm_10x_summary.csv` under `RAW_DATA_DIR` or, if that is
+unset, under `DATA_DIR`. Rerun the function without `overwrite=True`.
+The browser link can also be subject to the limit, so you may need to
+try again later.
+
 ## Polars helpers
 
 Importing `era_pl` also registers the `.era` namespace on Polars expressions

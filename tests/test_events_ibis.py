@@ -10,6 +10,24 @@ duckdb = pytest.importorskip("duckdb")
 from era_py import events
 
 
+def test_ibis_parquet_prefers_project_over_shell(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("PYTHON_DOTENV_DISABLED", raising=False)
+    monkeypatch.setenv("DATA_DIR", "shell")
+    (tmp_path / ".env").write_text("DATA_DIR=project\n", encoding="utf-8")
+    for name in ("project", "explicit"):
+        folder = tmp_path / name / "comp"
+        folder.mkdir(parents=True)
+        pd.DataFrame({"source": [name]}).to_parquet(folder / "company.parquet")
+    conn = ibis.duckdb.connect(":memory:")
+    try:
+        assert events.load_parquet(conn, "company", "comp").execute().iat[0, 0] == "project"
+        result = events.load_parquet(conn, "company", "comp", data_dir="explicit")
+        assert result.execute().iat[0, 0] == "explicit"
+    finally:
+        conn.disconnect()
+
+
 @pytest.fixture
 def event_returns(tmp_path, monkeypatch):
     folder = tmp_path / "crsp"

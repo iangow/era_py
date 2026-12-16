@@ -1,12 +1,9 @@
 from __future__ import annotations
 
-import os
-from pathlib import Path
-
-from dotenv import find_dotenv, load_dotenv
-
 import polars as pl
 import polars.selectors as cs
+
+from era_py._settings import resolve_data_dir
 
 
 def cast_decimals(frame: pl.DataFrame | pl.LazyFrame) -> pl.DataFrame | pl.LazyFrame:
@@ -15,29 +12,20 @@ def cast_decimals(frame: pl.DataFrame | pl.LazyFrame) -> pl.DataFrame | pl.LazyF
     return frame.with_columns(cs.decimal().cast(pl.Float64))
 
 
-def _load_project_dotenv() -> None:
-    dotenv_path = find_dotenv(usecwd=True)
-    if dotenv_path:
-        load_dotenv(dotenv_path=dotenv_path)
-
-
-def _resolve_data_dir(data_dir: str | None = None) -> Path:
-    if not data_dir:
-        _load_project_dotenv()
-        data_dir = os.path.expanduser(os.environ["DATA_DIR"])
-    return Path(data_dir).expanduser()
-
-
 def load_parquet(table, schema, data_dir=None, missing_ok=False,
                  convert_decimals=True):
     """Scan a parquet table from a WRDS-style local data directory.
 
     ``schema`` supplies the subdirectory name and ``table`` supplies the file
-    stem. If `convert_decimals` is `True`, Decimal columns are cast to 
+    stem. If ``data_dir`` is omitted, ``DATA_DIR`` in the nearest ``.env``
+    takes precedence over the shell setting. The search starts in the
+    working directory and proceeds up through its parents.
+
+    If ``convert_decimals`` is ``True``, Decimal columns are cast to
     ``Float64`` for easier downstream use.
     """
 
-    data_path = _resolve_data_dir(data_dir)
+    data_path = resolve_data_dir(data_dir)
     path = data_path / schema / f"{table}.parquet"
     if missing_ok and not path.exists():
         print(f"No file found at {path}.")

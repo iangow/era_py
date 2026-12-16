@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import gzip
-import os
 import re
 import time
 from datetime import datetime, timedelta
@@ -9,27 +8,14 @@ from io import BytesIO
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from dotenv import find_dotenv, load_dotenv
-
 import polars as pl
 import pyarrow.parquet as pq
 import requests
 
+from era_py._settings import resolve_data_dir, settings
+
 
 SEC_INDEX_FILE_RE = re.compile(r"sec_index_(\d{4})q([1-4])\.parquet$")
-
-
-def _load_project_dotenv() -> None:
-    dotenv_path = find_dotenv(usecwd=True)
-    if dotenv_path:
-        load_dotenv(dotenv_path=dotenv_path)
-
-
-def _resolve_data_dir(data_dir: str | None = None) -> Path:
-    if not data_dir:
-        _load_project_dotenv()
-        data_dir = os.path.expanduser(os.environ["DATA_DIR"])
-    return Path(data_dir).expanduser()
 
 
 def _ensure_dir(path: Path) -> None:
@@ -58,9 +44,13 @@ def _sec_request(
 
 
 def sec_resolve_user_agent(user_agent: str | None = None) -> dict[str, str]:
+    """Return the identifying header for SEC requests.
+
+    Supply ``user_agent`` explicitly or set ``USER_AGENT`` in the nearest
+    ``.env`` or in the shell, in that order.
+    """
     if user_agent is None:
-        _load_project_dotenv()
-        user_agent = os.getenv("USER_AGENT")
+        user_agent = settings().get("USER_AGENT")
 
     if not user_agent:
         raise ValueError(
@@ -175,7 +165,14 @@ def sec_get_index(
     user_agent: str | None = None,
     last_modified: datetime | None = None,
 ) -> pl.LazyFrame | None:
-    data_path = _resolve_data_dir(data_dir)
+    """Download one quarterly EDGAR index and return a lazy scan of its Parquet file.
+
+    Existing files are reused without contacting the SEC unless ``overwrite=True``.
+    The ``data_dir`` and ``user_agent`` arguments take priority over ``DATA_DIR``
+    and ``USER_AGENT`` in the nearest ``.env``, followed by the shell. The search
+    starts in the working directory and proceeds up through its parents.
+    """
+    data_path = resolve_data_dir(data_dir)
     edgar_dir = data_path / schema
     _ensure_dir(edgar_dir)
     pq_path = edgar_dir / f"sec_index_{year}q{quarter}.parquet"
@@ -210,6 +207,7 @@ def sec_get_index(
 
 
 def sec_index_targets() -> pl.DataFrame:
+    """List the years and quarters from 1993 Q1 through yesterday's quarter."""
     now = datetime.now() - timedelta(days=1)
     current_year = now.year
     current_qtr = (now.month - 1) // 3 + 1
@@ -252,7 +250,7 @@ def sec_index_update(
                 user_agent=user_agent,
             )
 
-        data_path = _resolve_data_dir(data_dir)
+        data_path = resolve_data_dir(data_dir)
         pq_path = data_path / schema / f"sec_index_{year}q{quarter}.parquet"
         local_last_modified = (
             sec_parquet_last_modified(pq_path) if pq_path.exists() else None
@@ -283,7 +281,7 @@ def sec_index_local(
     data_dir: str | None = None,
     schema: str = "edgar",
 ) -> pl.DataFrame | None:
-    data_path = _resolve_data_dir(data_dir)
+    data_path = resolve_data_dir(data_dir)
     schema_path = data_path / schema
     if not schema_path.exists():
         return None
@@ -321,7 +319,7 @@ def sec_index_update_all(
     if report not in {"all", "update", "none"}:
         raise ValueError('report must be one of {"all", "update", "none"}.')
 
-    data_path = _resolve_data_dir(data_dir)
+    data_path = resolve_data_dir(data_dir)
     targets = sec_index_targets()
     return targets.with_columns(
         available=pl.struct("year", "quarter").map_elements(

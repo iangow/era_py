@@ -1,19 +1,12 @@
 from __future__ import annotations
 
-import os
 import tempfile
 from pathlib import Path
 
-from dotenv import find_dotenv, load_dotenv
+from ._settings import settings
 
 
 LM_10X_ID = "1puReWu4AMuV0jfWTrrf8IbzNNEU6kfpo"
-
-
-def _load_project_dotenv() -> None:
-    dotenv_path = find_dotenv(usecwd=True)
-    if dotenv_path:
-        load_dotenv(dotenv_path=dotenv_path)
 
 
 def _resolve_required_path(
@@ -21,8 +14,7 @@ def _resolve_required_path(
     env_var: str,
 ) -> Path:
     if value is None:
-        _load_project_dotenv()
-        value = os.getenv(env_var)
+        value = settings().get(env_var)
     if value is None:
         raise ValueError(f"Set `{env_var}` or pass `{env_var.lower()}` explicitly.")
     return Path(value).expanduser()
@@ -33,19 +25,18 @@ def _resolve_optional_path(
     env_var: str,
 ) -> Path | None:
     if value is None:
-        _load_project_dotenv()
-        value = os.getenv(env_var)
+        value = settings().get(env_var)
     if value is None:
         return None
     return Path(value).expanduser()
 
 
-def _looks_like_html(path: Path) -> bool:
-    if not path.exists():
+def _has_csv_content(path: Path) -> bool:
+    if not path.is_file():
         return False
     with path.open("rb") as fh:
-        prefix = fh.read(512).lower()
-    return b"<html" in prefix or b"<!doctype html" in prefix
+        prefix = fh.read(512).strip().lower()
+    return bool(prefix) and b"<html" not in prefix and b"<!doctype html" not in prefix
 
 
 def _write_lm_10x_summary_parquet(csv_path: Path, parquet_path: Path) -> None:
@@ -74,23 +65,12 @@ def _write_lm_10x_summary_parquet(csv_path: Path, parquet_path: Path) -> None:
 
 
 def drive_download(file_id: str, destination: str | Path) -> None:
-    try:
-        import gdown
-    except ModuleNotFoundError as exc:
-        raise ModuleNotFoundError(
-            "drive_download() requires the optional dependency `gdown`. "
-            "Install `era_py` with its standard dependencies or install `gdown`."
-        ) from exc
+    """Download a Google Drive file by its ID, creating parent directories."""
+    import gdown
 
     destination = Path(destination).expanduser()
     destination.parent.mkdir(parents=True, exist_ok=True)
-    url = f"https://drive.google.com/uc?id={file_id}"
-    gdown.download(
-        url=url,
-        output=str(destination),
-        quiet=False,
-        fuzzy=True,
-    )
+    gdown.download(id=file_id, output=str(destination))
 
 
 def ensure_lm_10x_summary_parquet(
@@ -99,24 +79,54 @@ def ensure_lm_10x_summary_parquet(
     raw_data_dir: str | Path | None = None,
     overwrite: bool = False,
 ) -> Path:
+    """Return the local path to the Loughran-McDonald 10X Summaries Parquet file.
+
+    Explicit ``data_dir`` and ``raw_data_dir`` arguments take priority over
+    ``DATA_DIR`` and ``RAW_DATA_DIR`` in the nearest ``.env``, followed by the
+    shell. Only ``DATA_DIR`` is required.
+
+    The default is to reuse an existing Parquet file. Otherwise the helper
+    looks for ``glms/lm_10x_summary.csv`` under the raw directory, or under
+    the data directory when no raw directory is set. If no CSV is available,
+    it downloads the 1993–2023 file from Google Drive. Downloaded CSVs are
+    temporary unless a raw directory is set. Projects can share one download
+    by setting ``RAW_DATA_DIR`` to the same directory. If Google Drive limits
+    downloads, save the CSV at the path shown in the error and rerun this
+    function. Use ``overwrite=True`` only to request a fresh download.
+    """
     data_path = _resolve_required_path(data_dir, "DATA_DIR")
     parquet_path = data_path / "glms" / "lm_10x_summary.parquet"
     if parquet_path.exists() and not overwrite:
         return parquet_path
 
     raw_path = _resolve_optional_path(raw_data_dir, "RAW_DATA_DIR")
-    if raw_path is not None:
-        csv_path = raw_path / "glms" / "lm_10x_summary.csv"
-        csv_path.parent.mkdir(parents=True, exist_ok=True)
-        if overwrite or not csv_path.exists() or _looks_like_html(csv_path):
-            drive_download(LM_10X_ID, csv_path)
+    csv_path = (raw_path or data_path) / "glms" / "lm_10x_summary.csv"
+    if not overwrite and _has_csv_content(csv_path):
         _write_lm_10x_summary_parquet(csv_path, parquet_path)
         return parquet_path
 
-    with tempfile.TemporaryDirectory() as tmp_dir:
-        csv_path = Path(tmp_dir) / "lm_10x_summary.csv"
-        drive_download(LM_10X_ID, csv_path)
-        _write_lm_10x_summary_parquet(csv_path, parquet_path)
+    from gdown.exceptions import FileURLRetrievalError
+    from requests import RequestException
+
+    csv_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=csv_path.parent) as tmp_dir:
+        download = Path(tmp_dir) / csv_path.name
+        try:
+            drive_download(LM_10X_ID, download)
+            if not _has_csv_content(download):
+                raise FileURLRetrievalError("Google Drive did not return a CSV file.")
+        except (FileURLRetrievalError, RequestException) as exc:
+            raise RuntimeError(
+                "Could not download the 1993–2023 Loughran-McDonald 10X Summaries. "
+                "If Google Drive has reached its download limit, try again later. "
+                "You can also use a copy you already have or try the browser link "
+                f"https://drive.google.com/file/d/{LM_10X_ID}/view\n"
+                f"Save the CSV as {csv_path.absolute()}\n"
+                "Rerun ensure_lm_10x_summary_parquet() without overwrite=True."
+            ) from exc
+        _write_lm_10x_summary_parquet(download, parquet_path)
+        if raw_path is not None:
+            download.replace(csv_path)
 
     return parquet_path
 
