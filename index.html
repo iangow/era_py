@@ -351,7 +351,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#installation" id="toc-installation" class="nav-link active" data-scroll-target="#installation">Installation</a></li>
   <li><a href="#packaged-data" id="toc-packaged-data" class="nav-link" data-scroll-target="#packaged-data">Packaged data</a></li>
-  <li><a href="#wrds-data-for-the-book" id="toc-wrds-data-for-the-book" class="nav-link" data-scroll-target="#wrds-data-for-the-book">WRDS data for the book</a></li>
+  <li><a href="#wrds-data-for-the-book" id="toc-wrds-data-for-the-book" class="nav-link" data-scroll-target="#wrds-data-for-the-book">WRDS data for the book</a>
+  <ul class="collapse">
+  <li><a href="#one-time-setup" id="toc-one-time-setup" class="nav-link" data-scroll-target="#one-time-setup">One-time setup</a></li>
+  <li><a href="#working-on-a-chapter" id="toc-working-on-a-chapter" class="nav-link" data-scroll-target="#working-on-a-chapter">Working on a chapter</a></li>
+  </ul></li>
   <li><a href="#local-parquet" id="toc-local-parquet" class="nav-link" data-scroll-target="#local-parquet">Local Parquet files</a>
   <ul class="collapse">
   <li><a href="#reusing-the-10x-summaries" id="toc-reusing-the-10x-summaries" class="nav-link" data-scroll-target="#reusing-the-10x-summaries">Reusing the 10X Summaries</a></li>
@@ -410,20 +414,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="wrds-data-for-the-book" class="level2">
 <h2 class="anchored" data-anchor-id="wrds-data-for-the-book">WRDS data for the book</h2>
-<p>The <a href="https://github.com/iangow/era_pl_templates">chapter templates</a> install <code>era-data</code> with the <code>wrds</code> extra. From the template project directory, run</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run era-data fetch</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This downloads any missing WRDS tables for the book. Existing files are left alone. Use <code>uv run era-data update</code> to download missing tables and refresh older copies, or <code>uv run era-data check</code> to check local files offline. Add <code>--chapter pead</code> to any command to select one chapter. You can repeat <code>--chapter</code> to select several.</p>
-<p>The commands read <code>data_manifest.toml</code> from the current directory and use <a href="https://iangow.github.io/db2pq/cli.html"><code>db2pq</code></a> with the project’s <code>DATA_DIR</code> and WRDS credentials. Add <code>--dry-run</code> to <code>fetch</code> or <code>update</code> to preview downloads offline. Set <code>DB2PQ_ARCHIVE=1</code> to archive older copies on update.</p>
+<p>The <a href="https://github.com/iangow/era_pl_templates">chapter templates</a> install <code>era-data</code> with the <code>wrds</code> extra. Run the commands in the templates folder.</p>
+<section id="one-time-setup" class="level3">
+<h3 class="anchored" data-anchor-id="one-time-setup">One-time setup</h3>
+<p>For a first download, add <code>DATA_DIR=./data</code> to the project’s <code>.env</code>. If you already have the files, start with the chapter check below. It shows where it looked and lists any missing tables. If the folder is wrong, run</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run era-data folder</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Choose the folder where you saved the data. You’ll see how many of the book’s WRDS files it contains. Confirm to save <code>DATA_DIR</code> in the project’s <code>.env</code>, then repeat the check. This command requires an interactive terminal. If a folder picker is unavailable, you can type the path. Use <code>--manual</code> to go straight to the text prompt.</p>
+<p>To download tables, also set <code>WRDS_ID</code> in <code>.env</code> and run</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run era-data setup</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This uses <a href="https://iangow.github.io/db2pq/authentication.html">db2pq</a> to save a missing WRDS PostgreSQL password in your password file. Enter the password at the terminal prompt. An existing entry is left alone. Setup does not edit <code>.env</code>, connect to WRDS or download data.</p>
+<p>To inspect the local settings, run <code>uv run era-data doctor</code>. This runs <code>db2pq doctor</code> and also accepts <code>--json</code>. A matching password file entry does not verify a login. Neither setup nor doctor needs a manifest.</p>
+</section>
+<section id="working-on-a-chapter" class="level3">
+<h3 class="anchored" data-anchor-id="working-on-a-chapter">Working on a chapter</h3>
+<p>For example, check your local files for Chapter 14 and download any missing tables with</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run era-data check <span class="at">--chapter</span> pead</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run era-data fetch <span class="at">--chapter</span> pead</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use <code>update</code> to refresh older copies as well. For <code>check</code>, <code>fetch</code> and <code>update</code>, omit <code>--chapter</code> for the whole book or repeat it for several chapters. These commands read <code>data_manifest.toml</code> and never prompt. Use <code>check --json</code> for a machine-readable report, <code>--dry-run</code> with <code>fetch</code> or <code>update</code> for an offline preview, and <code>DB2PQ_ARCHIVE=1</code> to archive older copies on update.</p>
+</section>
 </section>
 <section id="local-parquet" class="level2">
 <h2 class="anchored" data-anchor-id="local-parquet">Local Parquet files</h2>
 <p>Suppose you normally keep your data in <code>~/pq_data</code>, but want one project to use a particular snapshot. Even if your shell exports <code>DATA_DIR=~/pq_data</code>, you can put the following line in that project’s <code>.env</code> file.</p>
 <pre class="dotenv"><code>DATA_DIR=~/snapshots/2023</code></pre>
 <p>The first call below reads <code>comp/company.parquet</code> from the snapshot. The second uses a different directory for that call only.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> era_pl <span class="im">import</span> load_parquet</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>company <span class="op">=</span> load_parquet(<span class="st">"company"</span>, <span class="st">"comp"</span>)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>other <span class="op">=</span> load_parquet(<span class="st">"company"</span>, <span class="st">"comp"</span>, data_dir<span class="op">=</span><span class="st">"~/pq_data"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> era_pl <span class="im">import</span> load_parquet</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>company <span class="op">=</span> load_parquet(<span class="st">"company"</span>, <span class="st">"comp"</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>other <span class="op">=</span> load_parquet(<span class="st">"company"</span>, <span class="st">"comp"</span>, data_dir<span class="op">=</span><span class="st">"~/pq_data"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For both the Polars and Ibis versions of <code>load_parquet()</code>, an explicit <code>data_dir</code> takes priority. Otherwise the function looks for <code>DATA_DIR</code> in the nearest <code>.env</code>, starting in the working directory and searching up through its parents. If that file lacks the key or there is no file, the function uses <code>DATA_DIR</code> from the shell. Supply a directory by one of these methods before reading local data.</p>
 <p>The same order applies to <code>user_agent</code> (<code>USER_AGENT</code>) for SEC requests and <code>raw_data_dir</code> (<code>RAW_DATA_DIR</code>) for the Loughran-McDonald CSV file. Each call reads the current settings without changing <code>os.environ</code>. In the example above, <code>os.getenv("DATA_DIR")</code> still reports <code>~/pq_data</code>. To skip project settings, set <code>PYTHON_DOTENV_DISABLED=1</code> in the environment before running Python.</p>
 <section id="reusing-the-10x-summaries" class="level3">
@@ -435,11 +453,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="polars-helpers" class="level2">
 <h2 class="anchored" data-anchor-id="polars-helpers">Polars helpers</h2>
 <p>Importing <code>era_pl</code> also registers the <code>.era</code> namespace on Polars expressions and dataframes. For example, form quantile groups with:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> era_pl</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> pl.DataFrame({<span class="st">"value"</span>: [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]})</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>data.with_columns(bucket<span class="op">=</span>pl.col(<span class="st">"value"</span>).era.ntile(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> era_pl</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> pl.DataFrame({<span class="st">"value"</span>: [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>]})</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>data.with_columns(bucket<span class="op">=</span>pl.col(<span class="st">"value"</span>).era.ntile(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The <a href="./reference/index.html">reference</a> groups functions for event dates, data retrieval, models, data cleaning, tables, plots, and SEC indexes.</p>
 </section>
 <section id="pandas-and-ibis-api" class="level2">

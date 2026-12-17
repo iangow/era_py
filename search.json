@@ -1029,7 +1029,7 @@
     "href": "index.html#wrds-data-for-the-book",
     "title": "era_pl: empirical research in accounting with Python",
     "section": "WRDS data for the book",
-    "text": "WRDS data for the book\nThe chapter templates install era-data with the wrds extra. From the template project directory, run\nuv run era-data fetch\nThis downloads any missing WRDS tables for the book. Existing files are left alone. Use uv run era-data update to download missing tables and refresh older copies, or uv run era-data check to check local files offline. Add --chapter pead to any command to select one chapter. You can repeat --chapter to select several.\nThe commands read data_manifest.toml from the current directory and use db2pq with the project’s DATA_DIR and WRDS credentials. Add --dry-run to fetch or update to preview downloads offline. Set DB2PQ_ARCHIVE=1 to archive older copies on update."
+    "text": "WRDS data for the book\nThe chapter templates install era-data with the wrds extra. Run the commands in the templates folder.\n\nOne-time setup\nFor a first download, add DATA_DIR=./data to the project’s .env. If you already have the files, start with the chapter check below. It shows where it looked and lists any missing tables. If the folder is wrong, run\nuv run era-data folder\nChoose the folder where you saved the data. You’ll see how many of the book’s WRDS files it contains. Confirm to save DATA_DIR in the project’s .env, then repeat the check. This command requires an interactive terminal. If a folder picker is unavailable, you can type the path. Use --manual to go straight to the text prompt.\nTo download tables, also set WRDS_ID in .env and run\nuv run era-data setup\nThis uses db2pq to save a missing WRDS PostgreSQL password in your password file. Enter the password at the terminal prompt. An existing entry is left alone. Setup does not edit .env, connect to WRDS or download data.\nTo inspect the local settings, run uv run era-data doctor. This runs db2pq doctor and also accepts --json. A matching password file entry does not verify a login. Neither setup nor doctor needs a manifest.\n\n\nWorking on a chapter\nFor example, check your local files for Chapter 14 and download any missing tables with\nuv run era-data check --chapter pead\nuv run era-data fetch --chapter pead\nUse update to refresh older copies as well. For check, fetch and update, omit --chapter for the whole book or repeat it for several chapters. These commands read data_manifest.toml and never prompt. Use check --json for a machine-readable report, --dry-run with fetch or update for an offline preview, and DB2PQ_ARCHIVE=1 to archive older copies on update."
   },
   {
     "objectID": "index.html#local-parquet",
@@ -1058,6 +1058,13 @@
     "title": "Changelog",
     "section": "",
     "text": "Release notes cover version 0.0.32 onward. Dates are the dates of publication on PyPI. For earlier changes, see the commit history."
+  },
+  {
+    "objectID": "news/index.html#version-0.0.42-2026-12-17",
+    "href": "news/index.html#version-0.0.42-2026-12-17",
+    "title": "Changelog",
+    "section": "Version 0.0.42 (2026-12-17)",
+    "text": "Version 0.0.42 (2026-12-17)\n\nAdded era-data setup to save a missing WRDS password interactively and era-data doctor to inspect settings offline with db2pq doctor. The download and file-checking commands remain noninteractive.\nera-data check now shows the folder it searched and suggests how to locate or download missing tables. Use era-data folder to choose a folder interactively and save DATA_DIR in the project’s .env."
   },
   {
     "objectID": "news/index.html#version-0.0.41-2026-12-17",
