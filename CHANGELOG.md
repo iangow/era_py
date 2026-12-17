@@ -4,6 +4,12 @@ Release notes cover version 0.0.32 onward. Dates are the dates of publication on
 [PyPI](https://pypi.org/project/era-py/#history). For earlier changes, see the
 [commit history](https://github.com/iangow/era_py/commits/main/).
 
+## Version 0.0.41 (2026-12-17)
+
+- Added `era-data fetch`, `era-data update` and `era-data check` for the
+  book's WRDS tables. Use the whole book or select individual chapters
+  with `--chapter`. The `wrds` extra installs `db2pq` for these commands.
+
 ## Version 0.0.40 (2026-12-16)
 
 - `drive_download()` now passes the file ID directly to `gdown`. This works

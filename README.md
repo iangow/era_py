@@ -14,6 +14,7 @@ Install it with `pip install "era-py[polars]"` and import `era_pl`.
 pip install era-py
 pip install "era-py[ibis]"
 pip install "era-py[polars]"
+pip install "era-py[polars,wrds]"
 pip install "era-py[tables]"
 ```
 
@@ -40,6 +41,27 @@ camp_info = data_info("camp_attendance")
 Use `data_info(name)` to inspect a dataset's description, provenance, shape,
 schema, and variable definitions without loading its observations. Use
 `data_catalog()` to return the same information for every packaged dataset.
+
+## WRDS data for the book
+
+The [chapter templates](https://github.com/iangow/era_pl_templates) install
+`era-data` with the `wrds` extra. From the template project directory, run
+
+```bash
+uv run era-data fetch
+```
+
+This downloads any missing WRDS tables for the book. Existing files are
+left alone. Use `uv run era-data update` to download missing tables and
+refresh older copies, or `uv run era-data check` to check local files offline.
+Add `--chapter pead` to any command to select one chapter. You can repeat
+`--chapter` to select several.
+
+The commands read `data_manifest.toml` from the current directory and use
+[`db2pq`](https://iangow.github.io/db2pq/cli.html) with the project's
+`DATA_DIR` and WRDS credentials. Add `--dry-run` to `fetch` or `update`
+to preview downloads offline. Set `DB2PQ_ARCHIVE=1` to archive older
+copies on update.
 
 ## Choosing a Parquet data directory
 
