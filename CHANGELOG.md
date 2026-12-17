@@ -4,6 +4,15 @@ Release notes cover version 0.0.32 onward. Dates are the dates of publication on
 [PyPI](https://pypi.org/project/era-py/#history). For earlier changes, see the
 [commit history](https://github.com/iangow/era_py/commits/main/).
 
+## Version 0.0.42 (2026-12-17)
+
+- Added `era-data setup` to save a missing WRDS password interactively and
+  `era-data doctor` to inspect settings offline with `db2pq doctor`.
+  The download and file-checking commands remain noninteractive.
+- `era-data check` now shows the folder it searched and suggests how to
+  locate or download missing tables. Use `era-data folder` to choose a
+  folder interactively and save `DATA_DIR` in the project's `.env`.
+
 ## Version 0.0.41 (2026-12-17)
 
 - Added `era-data fetch`, `era-data update` and `era-data check` for the

@@ -45,23 +45,55 @@ schema, and variable definitions without loading its observations. Use
 ## WRDS data for the book
 
 The [chapter templates](https://github.com/iangow/era_pl_templates) install
-`era-data` with the `wrds` extra. From the template project directory, run
+`era-data` with the `wrds` extra. Run the commands in the templates folder.
+
+### One-time setup
+
+For a first download, add `DATA_DIR=./data` to the project's `.env`.
+If you already have the files, start with the chapter check below.
+It shows where it looked and lists any missing tables.
+If the folder is wrong, run
 
 ```bash
-uv run era-data fetch
+uv run era-data folder
 ```
 
-This downloads any missing WRDS tables for the book. Existing files are
-left alone. Use `uv run era-data update` to download missing tables and
-refresh older copies, or `uv run era-data check` to check local files offline.
-Add `--chapter pead` to any command to select one chapter. You can repeat
-`--chapter` to select several.
+Choose the folder where you saved the data. You'll see how many of the
+book's WRDS files it contains. Confirm to save `DATA_DIR` in the project's
+`.env`, then repeat the check. This command requires an interactive terminal.
+If a folder picker is unavailable, you can type the path. Use `--manual`
+to go straight to the text prompt.
 
-The commands read `data_manifest.toml` from the current directory and use
-[`db2pq`](https://iangow.github.io/db2pq/cli.html) with the project's
-`DATA_DIR` and WRDS credentials. Add `--dry-run` to `fetch` or `update`
-to preview downloads offline. Set `DB2PQ_ARCHIVE=1` to archive older
-copies on update.
+To download tables, also set `WRDS_ID` in `.env` and run
+
+```bash
+uv run era-data setup
+```
+
+This uses [db2pq](https://iangow.github.io/db2pq/authentication.html) to save
+a missing WRDS PostgreSQL password in your password file. Enter the password
+at the terminal prompt. An existing entry is left alone. Setup does not edit
+`.env`, connect to WRDS or download data.
+
+To inspect the local settings, run `uv run era-data doctor`.
+This runs `db2pq doctor` and also accepts `--json`. A matching password
+file entry does not verify a login. Neither setup nor doctor needs a manifest.
+
+### Working on a chapter
+
+For example, check your local files for Chapter 14 and download any missing
+tables with
+
+```bash
+uv run era-data check --chapter pead
+uv run era-data fetch --chapter pead
+```
+
+Use `update` to refresh older copies as well. For `check`, `fetch` and
+`update`, omit `--chapter` for the whole book or repeat it for several chapters.
+These commands read `data_manifest.toml` and never prompt. Use `check --json`
+for a machine-readable report, `--dry-run` with `fetch` or `update` for an
+offline preview, and `DB2PQ_ARCHIVE=1` to archive older copies on update.
 
 ## Choosing a Parquet data directory
 
