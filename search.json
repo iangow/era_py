@@ -1015,7 +1015,7 @@
     "href": "index.html#installation",
     "title": "era_pl: empirical research in accounting with Python",
     "section": "Installation",
-    "text": "Installation\nInstall the package with its Polars extra:\npip install \"era-py[polars]\"\nAdd the extras required for your workflow:\npip install \"era-py[polars,tables]\"\npip install \"era-py[polars,plots]\"\nPython 3.10 or later is required. The Polars extra requires Polars 2 or later.\nThe development version can be installed from GitHub:\npip install \"era-py[polars] @ git+https://github.com/iangow/era_py.git\""
+    "text": "Installation\nInstall the package with its Polars extra:\npip install \"era-py[polars]\"\nAdd the extras required for your workflow:\npip install \"era-py[polars,wrds]\"\npip install \"era-py[polars,tables]\"\npip install \"era-py[polars,plots]\"\nPython 3.10 or later is required. The Polars extra requires Polars 2 or later.\nThe development version can be installed from GitHub:\npip install \"era-py[polars] @ git+https://github.com/iangow/era_py.git\""
   },
   {
     "objectID": "index.html#packaged-data",
@@ -1023,6 +1023,13 @@
     "title": "era_pl: empirical research in accounting with Python",
     "section": "Packaged data",
     "text": "Packaged data\nLoad a dataset and inspect its documentation:\nfrom era_pl import data_info, load_data\n\ncamp = load_data(\"camp_attendance\")\ncamp_info = data_info(\"camp_attendance\")\ndata_info(name) returns a dataset’s description, source, dimensions, schema, and variable definitions without loading its observations. Use data_catalog() to inspect every packaged dataset."
+  },
+  {
+    "objectID": "index.html#wrds-data-for-the-book",
+    "href": "index.html#wrds-data-for-the-book",
+    "title": "era_pl: empirical research in accounting with Python",
+    "section": "WRDS data for the book",
+    "text": "WRDS data for the book\nThe chapter templates install era-data with the wrds extra. From the template project directory, run\nuv run era-data fetch\nThis downloads any missing WRDS tables for the book. Existing files are left alone. Use uv run era-data update to download missing tables and refresh older copies, or uv run era-data check to check local files offline. Add --chapter pead to any command to select one chapter. You can repeat --chapter to select several.\nThe commands read data_manifest.toml from the current directory and use db2pq with the project’s DATA_DIR and WRDS credentials. Add --dry-run to fetch or update to preview downloads offline. Set DB2PQ_ARCHIVE=1 to archive older copies on update."
   },
   {
     "objectID": "index.html#local-parquet",
@@ -1051,6 +1058,13 @@
     "title": "Changelog",
     "section": "",
     "text": "Release notes cover version 0.0.32 onward. Dates are the dates of publication on PyPI. For earlier changes, see the commit history."
+  },
+  {
+    "objectID": "news/index.html#version-0.0.41-2026-12-17",
+    "href": "news/index.html#version-0.0.41-2026-12-17",
+    "title": "Changelog",
+    "section": "Version 0.0.41 (2026-12-17)",
+    "text": "Version 0.0.41 (2026-12-17)\n\nAdded era-data fetch, era-data update and era-data check for the book’s WRDS tables. Use the whole book or select individual chapters with --chapter. The wrds extra installs db2pq for these commands."
   },
   {
     "objectID": "news/index.html#version-0.0.40-2026-12-16",
